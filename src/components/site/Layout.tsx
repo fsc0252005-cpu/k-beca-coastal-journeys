@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import logo from "@/assets/kbeca-logo.png.asset.json";
-import { SITE } from "@/lib/site";
+import { SITE, type ServiceId } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const NAV = [
@@ -122,7 +122,7 @@ export function PendingNote({ children }: { children: ReactNode }) {
   );
 }
 
-export function CtaBand({ title, text, to = "/orcamento", servico, label }: { title: string; text: string; to?: "/orcamento"; servico?: string; label: string }) {
+export function CtaBand({ title, text, to = "/orcamento", servico, label }: { title: string; text: string; to?: "/orcamento"; servico?: ServiceId; label: string }) {
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16">
       <div className="relative overflow-hidden rounded-3xl bg-secondary p-8 text-secondary-foreground md:p-12">
