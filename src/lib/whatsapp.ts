@@ -64,11 +64,6 @@ export function summaryRows(q: QuoteData): [string, string][] {
     add("Trecho", q.trecho);
     add("Fretamento exclusivo", q.exclusivo ? "Sim" : "Não");
   }
-  if (q.servico === "encomendas") {
-    add("Tipo de volume", q.tipoVolume);
-    add("Quantidade", q.quantidade);
-    add("Destino", q.destino);
-  }
   add("Acompanhantes", q.acompanhantes);
   add("Observações", q.observacoes);
   return rows;

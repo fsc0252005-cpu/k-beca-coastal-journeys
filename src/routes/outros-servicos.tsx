@@ -20,7 +20,7 @@ function Outros() {
       <PageHero eyebrow="Outros serviços" title="Consulte outros serviços." text="Procura outra experiência ou deslocamento na região? Pergunte à nossa equipe." image={hero} />
       <Section className="max-w-3xl">
         <p className="text-lg text-muted-foreground">
-          Além dos transfers, fretamentos e encomendas, você pode perguntar sobre outras opções na região dos Lençóis Maranhenses — como circuitos de lagoas, passeios pelo Rio Preguiças, Santo Amaro, quadriciclos ou transfer São Luís ⇄ Barreirinhas.
+          Além dos transfers e fretamentos, você pode perguntar sobre outras opções na região dos Lençóis Maranhenses — como circuitos de lagoas, passeios pelo Rio Preguiças, Santo Amaro, quadriciclos ou transfer São Luís ⇄ Barreirinhas.
         </p>
         <p className="mt-4 rounded-xl bg-sand/70 px-4 py-3 text-sm text-muted-foreground">
           Essas opções não estão disponíveis para contratação pelo site. A equipe informa se pode atender ou indicar alternativas.

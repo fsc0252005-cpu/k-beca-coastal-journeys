@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContatoRouteImport } from './routes/contato'
-import { Route as EncomendasRouteImport } from './routes/encomendas'
 import { Route as LanchasRouteImport } from './routes/lanchas'
 import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as OutrosServicosRouteImport } from './routes/outros-servicos'
@@ -27,11 +26,6 @@ const IndexRoute = IndexRouteImport.update({
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EncomendasRoute = EncomendasRouteImport.update({
-  id: '/encomendas',
-  path: '/encomendas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LanchasRoute = LanchasRouteImport.update({
@@ -68,7 +62,6 @@ const TransfersRoute = TransfersRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
-  '/encomendas': typeof EncomendasRoute
   '/lanchas': typeof LanchasRoute
   '/orcamento': typeof OrcamentoRoute
   '/outros-servicos': typeof OutrosServicosRoute
@@ -79,7 +72,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
-  '/encomendas': typeof EncomendasRoute
   '/lanchas': typeof LanchasRoute
   '/orcamento': typeof OrcamentoRoute
   '/outros-servicos': typeof OutrosServicosRoute
@@ -91,7 +83,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
-  '/encomendas': typeof EncomendasRoute
   '/lanchas': typeof LanchasRoute
   '/orcamento': typeof OrcamentoRoute
   '/outros-servicos': typeof OutrosServicosRoute
@@ -104,7 +95,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contato'
-    | '/encomendas'
     | '/lanchas'
     | '/orcamento'
     | '/outros-servicos'
@@ -115,7 +105,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/contato'
-    | '/encomendas'
     | '/lanchas'
     | '/orcamento'
     | '/outros-servicos'
@@ -126,7 +115,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/contato'
-    | '/encomendas'
     | '/lanchas'
     | '/orcamento'
     | '/outros-servicos'
@@ -138,7 +126,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
-  EncomendasRoute: typeof EncomendasRoute
   LanchasRoute: typeof LanchasRoute
   OrcamentoRoute: typeof OrcamentoRoute
   OutrosServicosRoute: typeof OutrosServicosRoute
@@ -161,13 +148,6 @@ declare module '@tanstack/react-router' {
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/encomendas': {
-      id: '/encomendas'
-      path: '/encomendas'
-      fullPath: '/encomendas'
-      preLoaderRoute: typeof EncomendasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lanchas': {
@@ -218,7 +198,6 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
-  EncomendasRoute: EncomendasRoute,
   LanchasRoute: LanchasRoute,
   OrcamentoRoute: OrcamentoRoute,
   OutrosServicosRoute: OutrosServicosRoute,

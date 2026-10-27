@@ -13,13 +13,12 @@ export const SITE = {
     encodeURIComponent("Av. Brasília, 119, Centro, Barreirinhas - MA, 65590-000"),
 } as const;
 
-export type ServiceId = "regular" | "privativo" | "fretamento" | "encomendas" | "outros";
+export type ServiceId = "regular" | "privativo" | "fretamento" | "outros";
 
 export const SERVICE_LABELS: Record<ServiceId, string> = {
   regular: "Transfer regular de lancha — Barreirinhas ⇄ Atins",
   privativo: "Transfer privativo",
   fretamento: "Fretamento de lancha",
-  encomendas: "Encomendas e bagagens extras",
   outros: "Consulta sobre outros serviços",
 };
 
