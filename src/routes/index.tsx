@@ -1,24 +1,112 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import hero from "@/assets/hero-lencois.jpg";
+import rio from "@/assets/rio-preguicas.jpg";
+import cabure from "@/assets/cabure.jpg";
+import estrada from "@/assets/estrada-atins.jpg";
+import { Section } from "@/components/site/Layout";
+import { REGULAR, SITE } from "@/lib/site";
+import { whatsappUrl } from "@/lib/whatsapp";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "K-BEÇA Turismo — Sua aventura pelos Lençóis começa aqui" },
+      { name: "description", content: "Transfer regular de lancha Barreirinhas ⇄ Atins, transfers privativos, fretamento de lanchas e encomendas. Solicite orçamento pelo WhatsApp." },
+      { property: "og:title", content: "K-BEÇA Turismo — Sua aventura pelos Lençóis começa aqui" },
+      { property: "og:description", content: "Transportes e fretamentos entre Barreirinhas, Atins e região." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const SERVICES = [
+  { to: "/transfer-regular", tag: "Compartilhado · diário", title: "Transfer regular de lancha", sub: "Barreirinhas ⇄ Atins", text: `Lancha voadeira compartilhada, todos os dias. ${REGULAR.price} ${REGULAR.priceNote}*.`, img: rio },
+  { to: "/transfer-privativo", tag: "Exclusivo · 1 a 7 lugares", title: "Transfer privativo", sub: "Para o seu grupo", text: "Transporte só para você e seus acompanhantes, conforme trajeto e disponibilidade.", img: estrada },
+  { to: "/lanchas", tag: "Grupos · até 40 lugares", title: "Fretamento de lanchas", sub: "Caburé e Atins", text: "Lancha fretada para o seu grupo, com embarcação confirmada pela equipe.", img: cabure },
+  { to: "/encomendas", tag: "Volumes · linha diária", title: "Encomendas e bagagens extras", sub: "Junto à linha de Atins", text: "Envio de volumes adicionais, sujeito a espaço e condições operacionais.", img: hero },
+] as const;
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-secondary text-secondary-foreground">
+        <img src={hero} alt="Dunas e lagoas dos Lençóis Maranhenses" className="absolute inset-0 -z-10 h-full w-full object-cover" width={1920} height={1088} fetchPriority="high" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-secondary via-secondary/45 to-transparent" />
+        <div className="mx-auto w-full max-w-6xl px-4 pb-12 md:pb-20">
+          <p className="inline-flex rounded-full bg-background/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sun backdrop-blur">Barreirinhas · Atins · Lençóis</p>
+          <h1 className="mt-4 max-w-3xl text-[2.6rem] font-extrabold leading-[1.02] md:text-7xl">
+            Sua aventura pelos Lençóis <span className="text-sun">começa aqui.</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-base opacity-90 md:text-lg">
+            Conheça as opções de transporte e fretamento da K-BEÇA Turismo entre Barreirinhas, Atins e a região.
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href="#servicos" className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground hover:brightness-110">
+              Conhecer os serviços <ArrowRight className="h-4 w-4" />
+            </a>
+            <a href={whatsappUrl("Olá, K-BEÇA Turismo! Gostaria de informações.")} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-secondary-foreground/40 bg-background/10 px-6 py-3.5 font-semibold backdrop-blur hover:bg-background/20">
+              <MessageCircle className="h-4 w-4" /> Falar pelo WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <Section className="grid gap-8 md:grid-cols-[1fr_1.3fr] md:items-center">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Quem somos</p>
+          <h2 className="mt-2 text-3xl font-bold md:text-5xl">Daqui de Barreirinhas, para os seus caminhos.</h2>
+        </div>
+        <div className="space-y-4 text-lg text-muted-foreground">
+          <p>A {SITE.name} é uma empresa de Barreirinhas, no Maranhão, que atua com transporte na região dos Lençóis Maranhenses.</p>
+          <p>Oferecemos transfer regular de lancha entre Barreirinhas e Atins, transfers privativos, fretamento de lanchas para grupos e transporte de encomendas.</p>
+          <p className="font-display text-xl italic text-foreground">“{SITE.slogan}”</p>
+        </div>
+      </Section>
+
+      <section id="servicos" className="scroll-mt-20 bg-sand/50">
+        <Section>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Serviços</p>
+          <h2 className="mt-2 max-w-xl text-3xl font-bold md:text-5xl">Escolha como quer se deslocar.</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {SERVICES.map((s, i) => (
+              <Link key={s.to} to={s.to} className="group overflow-hidden rounded-3xl bg-card shadow-card transition hover:-translate-y-1">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img src={s.img} alt="" loading="lazy" width={1280} height={912} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold">{s.tag}</span>
+                  <span className="absolute bottom-4 right-4 font-display text-5xl font-extrabold text-background/80">0{i + 1}</span>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold">{s.title}</h3>
+                  <p className="text-sm font-semibold text-ember">{s.sub}</p>
+                  <p className="mt-3 text-muted-foreground">{s.text}</p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-primary">Ver detalhes <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-6 text-xs text-muted-foreground">* Valor informado pela agência, sujeito a confirmação no atendimento.</p>
+          <Link to="/outros-servicos" className="mt-8 flex items-center justify-between rounded-2xl border border-border bg-background p-5 hover:border-primary">
+            <span><strong className="block">Procura outro serviço?</strong><span className="text-sm text-muted-foreground">Pergunte à equipe sobre outras opções na região.</span></span>
+            <ArrowRight className="h-5 w-5 text-primary" />
+          </Link>
+        </Section>
+      </section>
+
+      <Section>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Como contratar</p>
+        <h2 className="mt-2 text-3xl font-bold md:text-5xl">Três passos simples.</h2>
+        <ol className="mt-10 grid gap-4 md:grid-cols-3">
+          {["Escolha o serviço.", "Informe os detalhes da viagem.", "Solicite disponibilidade e orçamento pelo WhatsApp."].map((t, i) => (
+            <li key={t} className="relative rounded-3xl border border-border bg-card p-6">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-sun-gradient font-display text-xl font-extrabold text-secondary">{i + 1}</span>
+              <p className="mt-4 text-xl font-semibold">{t}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 max-w-2xl text-muted-foreground">A equipe da K-BEÇA confirma disponibilidade, valores e condições antes da contratação. Enviar a solicitação não garante reserva.</p>
+        <Link to="/orcamento" className="mt-6 inline-flex h-12 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:brightness-110">Solicitar orçamento</Link>
+      </Section>
+    </>
   );
 }
