@@ -8,7 +8,7 @@ const IDS = Object.keys(SERVICE_LABELS) as ServiceId[];
 
 export const Route = createFileRoute("/orcamento")({
   validateSearch: (s: Record<string, unknown>): { servico?: ServiceId } =>
-    IDS.includes(s.servico as ServiceId) ? { servico: s.servico as ServiceId } : {},
+    IDS.includes(s["servico"] as ServiceId) ? { servico: s["servico"] as ServiceId } : {},
   head: () => ({
     meta: [
       { title: "Solicitar orçamento — K-BEÇA Turismo" },
@@ -25,7 +25,7 @@ const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO R
 
 const inputCls = "mt-1.5 h-12 w-full rounded-xl border border-input bg-card px-4 text-base outline-none focus:border-primary focus:ring-2 focus:ring-ring/30";
 
-function Field({ label, error, optional, children }: { label: string; error?: string; optional?: boolean; children: ReactNode }) {
+function Field({ label, error, optional, children }: { label: string; error?: string | undefined; optional?: boolean; children: ReactNode }) {
   return (
     <label className="block">
       <span className="text-sm font-semibold">{label}{optional && <span className="font-normal text-muted-foreground"> (opcional)</span>}</span>
