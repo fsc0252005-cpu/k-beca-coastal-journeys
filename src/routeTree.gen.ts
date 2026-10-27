@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EncomendasRouteImport } from './routes/encomendas'
 import { Route as LanchasRouteImport } from './routes/lanchas'
+import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as OutrosServicosRouteImport } from './routes/outros-servicos'
 import { Route as TransferPrivativoRouteImport } from './routes/transfer-privativo'
 import { Route as TransferRegularRouteImport } from './routes/transfer-regular'
@@ -36,6 +37,11 @@ const EncomendasRoute = EncomendasRouteImport.update({
 const LanchasRoute = LanchasRouteImport.update({
   id: '/lanchas',
   path: '/lanchas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrcamentoRoute = OrcamentoRouteImport.update({
+  id: '/orcamento',
+  path: '/orcamento',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OutrosServicosRoute = OutrosServicosRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/encomendas': typeof EncomendasRoute
   '/lanchas': typeof LanchasRoute
+  '/orcamento': typeof OrcamentoRoute
   '/outros-servicos': typeof OutrosServicosRoute
   '/transfer-privativo': typeof TransferPrivativoRoute
   '/transfer-regular': typeof TransferRegularRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/contato': typeof ContatoRoute
   '/encomendas': typeof EncomendasRoute
   '/lanchas': typeof LanchasRoute
+  '/orcamento': typeof OrcamentoRoute
   '/outros-servicos': typeof OutrosServicosRoute
   '/transfer-privativo': typeof TransferPrivativoRoute
   '/transfer-regular': typeof TransferRegularRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/encomendas': typeof EncomendasRoute
   '/lanchas': typeof LanchasRoute
+  '/orcamento': typeof OrcamentoRoute
   '/outros-servicos': typeof OutrosServicosRoute
   '/transfer-privativo': typeof TransferPrivativoRoute
   '/transfer-regular': typeof TransferRegularRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/encomendas'
     | '/lanchas'
+    | '/orcamento'
     | '/outros-servicos'
     | '/transfer-privativo'
     | '/transfer-regular'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/encomendas'
     | '/lanchas'
+    | '/orcamento'
     | '/outros-servicos'
     | '/transfer-privativo'
     | '/transfer-regular'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/encomendas'
     | '/lanchas'
+    | '/orcamento'
     | '/outros-servicos'
     | '/transfer-privativo'
     | '/transfer-regular'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   EncomendasRoute: typeof EncomendasRoute
   LanchasRoute: typeof LanchasRoute
+  OrcamentoRoute: typeof OrcamentoRoute
   OutrosServicosRoute: typeof OutrosServicosRoute
   TransferPrivativoRoute: typeof TransferPrivativoRoute
   TransferRegularRoute: typeof TransferRegularRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/lanchas'
       fullPath: '/lanchas'
       preLoaderRoute: typeof LanchasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orcamento': {
+      id: '/orcamento'
+      path: '/orcamento'
+      fullPath: '/orcamento'
+      preLoaderRoute: typeof OrcamentoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/outros-servicos': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   EncomendasRoute: EncomendasRoute,
   LanchasRoute: LanchasRoute,
+  OrcamentoRoute: OrcamentoRoute,
   OutrosServicosRoute: OutrosServicosRoute,
   TransferPrivativoRoute: TransferPrivativoRoute,
   TransferRegularRoute: TransferRegularRoute,
