@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as EncomendasRouteImport } from './routes/encomendas'
+import { Route as LanchasRouteImport } from './routes/lanchas'
+import { Route as OutrosServicosRouteImport } from './routes/outros-servicos'
+import { Route as TransferPrivativoRouteImport } from './routes/transfer-privativo'
+import { Route as TransferRegularRouteImport } from './routes/transfer-regular'
+import { Route as TransfersRouteImport } from './routes/transfers'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EncomendasRoute = EncomendasRouteImport.update({
+  id: '/encomendas',
+  path: '/encomendas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LanchasRoute = LanchasRouteImport.update({
+  id: '/lanchas',
+  path: '/lanchas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OutrosServicosRoute = OutrosServicosRouteImport.update({
+  id: '/outros-servicos',
+  path: '/outros-servicos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransferPrivativoRoute = TransferPrivativoRouteImport.update({
+  id: '/transfer-privativo',
+  path: '/transfer-privativo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransferRegularRoute = TransferRegularRouteImport.update({
+  id: '/transfer-regular',
+  path: '/transfer-regular',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransfersRoute = TransfersRouteImport.update({
+  id: '/transfers',
+  path: '/transfers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/encomendas': typeof EncomendasRoute
+  '/lanchas': typeof LanchasRoute
+  '/outros-servicos': typeof OutrosServicosRoute
+  '/transfer-privativo': typeof TransferPrivativoRoute
+  '/transfer-regular': typeof TransferRegularRoute
+  '/transfers': typeof TransfersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/encomendas': typeof EncomendasRoute
+  '/lanchas': typeof LanchasRoute
+  '/outros-servicos': typeof OutrosServicosRoute
+  '/transfer-privativo': typeof TransferPrivativoRoute
+  '/transfer-regular': typeof TransferRegularRoute
+  '/transfers': typeof TransfersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/encomendas': typeof EncomendasRoute
+  '/lanchas': typeof LanchasRoute
+  '/outros-servicos': typeof OutrosServicosRoute
+  '/transfer-privativo': typeof TransferPrivativoRoute
+  '/transfer-regular': typeof TransferRegularRoute
+  '/transfers': typeof TransfersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contato'
+    | '/encomendas'
+    | '/lanchas'
+    | '/outros-servicos'
+    | '/transfer-privativo'
+    | '/transfer-regular'
+    | '/transfers'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contato'
+    | '/encomendas'
+    | '/lanchas'
+    | '/outros-servicos'
+    | '/transfer-privativo'
+    | '/transfer-regular'
+    | '/transfers'
+  id:
+    | '__root__'
+    | '/'
+    | '/contato'
+    | '/encomendas'
+    | '/lanchas'
+    | '/outros-servicos'
+    | '/transfer-privativo'
+    | '/transfer-regular'
+    | '/transfers'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContatoRoute: typeof ContatoRoute
+  EncomendasRoute: typeof EncomendasRoute
+  LanchasRoute: typeof LanchasRoute
+  OutrosServicosRoute: typeof OutrosServicosRoute
+  TransferPrivativoRoute: typeof TransferPrivativoRoute
+  TransferRegularRoute: typeof TransferRegularRoute
+  TransfersRoute: typeof TransfersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/encomendas': {
+      id: '/encomendas'
+      path: '/encomendas'
+      fullPath: '/encomendas'
+      preLoaderRoute: typeof EncomendasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lanchas': {
+      id: '/lanchas'
+      path: '/lanchas'
+      fullPath: '/lanchas'
+      preLoaderRoute: typeof LanchasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/outros-servicos': {
+      id: '/outros-servicos'
+      path: '/outros-servicos'
+      fullPath: '/outros-servicos'
+      preLoaderRoute: typeof OutrosServicosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transfer-privativo': {
+      id: '/transfer-privativo'
+      path: '/transfer-privativo'
+      fullPath: '/transfer-privativo'
+      preLoaderRoute: typeof TransferPrivativoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transfer-regular': {
+      id: '/transfer-regular'
+      path: '/transfer-regular'
+      fullPath: '/transfer-regular'
+      preLoaderRoute: typeof TransferRegularRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transfers': {
+      id: '/transfers'
+      path: '/transfers'
+      fullPath: '/transfers'
+      preLoaderRoute: typeof TransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContatoRoute: ContatoRoute,
+  EncomendasRoute: EncomendasRoute,
+  LanchasRoute: LanchasRoute,
+  OutrosServicosRoute: OutrosServicosRoute,
+  TransferPrivativoRoute: TransferPrivativoRoute,
+  TransferRegularRoute: TransferRegularRoute,
+  TransfersRoute: TransfersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
