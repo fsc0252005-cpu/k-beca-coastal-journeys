@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "K-BEÇA Turismo — Sua aventura pelos Lençóis começa aqui" },
-      { name: "description", content: "Transfer regular de lancha Barreirinhas ⇄ Atins, transfers privativos, fretamento de lanchas e encomendas. Solicite orçamento pelo WhatsApp." },
+      { name: "description", content: "Transfer regular de lancha Barreirinhas ⇄ Atins, transfers privativos e fretamento de lanchas. Solicite orçamento pelo WhatsApp." },
       { property: "og:title", content: "K-BEÇA Turismo — Sua aventura pelos Lençóis começa aqui" },
       { property: "og:description", content: "Transportes e fretamentos entre Barreirinhas, Atins e região." },
     ],
@@ -24,7 +24,6 @@ const SERVICES = [
   { to: "/transfer-regular", tag: "Compartilhado · diário", title: "Transfer regular de lancha", sub: "Barreirinhas ⇄ Atins", text: `Lancha voadeira compartilhada, todos os dias. ${REGULAR.price} ${REGULAR.priceNote}*.`, img: rio },
   { to: "/transfer-privativo", tag: "Exclusivo · 1 a 7 lugares", title: "Transfer privativo", sub: "Para o seu grupo", text: "Transporte só para você e seus acompanhantes, conforme trajeto e disponibilidade.", img: estrada },
   { to: "/lanchas", tag: "Grupos · até 40 lugares", title: "Fretamento de lanchas", sub: "Caburé e Atins", text: "Lancha fretada para o seu grupo, com embarcação confirmada pela equipe.", img: cabure },
-  { to: "/encomendas", tag: "Volumes · linha diária", title: "Encomendas e bagagens extras", sub: "Junto à linha de Atins", text: "Envio de volumes adicionais, sujeito a espaço e condições operacionais.", img: hero },
 ] as const;
 
 function Index() {
@@ -59,7 +58,7 @@ function Index() {
         </div>
         <div className="space-y-4 text-lg text-muted-foreground">
           <p>A {SITE.name} é uma empresa de Barreirinhas, no Maranhão, que atua com transporte na região dos Lençóis Maranhenses.</p>
-          <p>Oferecemos transfer regular de lancha entre Barreirinhas e Atins, transfers privativos, fretamento de lanchas para grupos e transporte de encomendas.</p>
+          <p>Oferecemos transfer regular de lancha entre Barreirinhas e Atins, transfers privativos e fretamento de lanchas para grupos.</p>
           <p className="font-display text-xl italic text-foreground">“{SITE.slogan}”</p>
         </div>
       </Section>

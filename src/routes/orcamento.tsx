@@ -12,7 +12,7 @@ export const Route = createFileRoute("/orcamento")({
   head: () => ({
     meta: [
       { title: "Solicitar orçamento — K-BEÇA Turismo" },
-      { name: "description", content: "Peça disponibilidade e orçamento de transfers, fretamentos e encomendas em poucos passos, pelo WhatsApp." },
+      { name: "description", content: "Peça disponibilidade e orçamento de transfers e fretamentos em poucos passos, pelo WhatsApp." },
       { property: "og:title", content: "Solicitar orçamento — K-BEÇA Turismo" },
       { property: "og:description", content: "Monte seu pedido e envie pelo WhatsApp." },
     ],
@@ -50,7 +50,6 @@ function validate(step: number, q: QuoteData) {
     if (q.servico === "regular") { req("sentido", "Escolha o sentido"); req("passageiros"); }
     if (q.servico === "privativo") { req("origem"); req("destino"); req("passageiros"); req("embarque"); }
     if (q.servico === "fretamento") { req("trecho"); req("passageiros"); }
-    if (q.servico === "encomendas") { req("tipoVolume"); req("quantidade"); req("destino"); }
     if (q.servico === "outros") req("observacoes", "Conte o que você procura");
     const n = Number(q.passageiros);
     if (q.passageiros && (!Number.isInteger(n) || n < 1 || n > 40)) e.passageiros = "Informe um número entre 1 e 40";
@@ -179,16 +178,6 @@ function Orcamento() {
                   <input type="checkbox" className="h-5 w-5 accent-[var(--primary)]" checked={q.exclusivo} onChange={(e) => set("exclusivo", e.target.checked)} />
                   <span>Quero fretamento exclusivo para o meu grupo</span>
                 </label>
-              </>
-            )}
-            {q.servico === "encomendas" && (
-              <>
-                <Field label="Tipo de volume" error={errors.tipoVolume}><input className={inputCls} placeholder="Ex.: caixa, mala, mercadoria" {...t("tipoVolume")} /></Field>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <Field label="Quantidade" error={errors.quantidade}><input className={inputCls} inputMode="numeric" {...t("quantidade")} /></Field>
-                  <Field label="Destino" error={errors.destino}><input className={inputCls} {...t("destino")} /></Field>
-                </div>
-                <Field label="Data desejada" error={errors.data}><input type="date" className={inputCls} {...t("data")} /></Field>
               </>
             )}
             {q.servico && q.servico !== "outros" && (

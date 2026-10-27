@@ -21,9 +21,4 @@ describe("whatsapp", () => {
     expect(msg).toContain("12h30");
   });
 
-  it("omits regular-transfer fields from a parcel request", () => {
-    const msg = buildMessage({ ...emptyQuote("encomendas"), nome: "Rui", passageiros: "4", tipoVolume: "Caixa" });
-    expect(msg).not.toContain("Passageiros");
-    expect(msg).toContain("Caixa");
-  });
 });
