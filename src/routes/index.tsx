@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle, Play } from "lucide-react";
+import videoAsset from "@/assets/kbeca-video.mp4.asset.json";
+import posterAsset from "@/assets/kbeca-poster.jpg.asset.json";
 import hero from "@/assets/hero-lencois.jpg";
 import rio from "@/assets/rio-preguicas.jpg";
 import cabure from "@/assets/cabure.jpg";
@@ -48,6 +50,9 @@ function Index() {
               <MessageCircle className="h-4 w-4" /> Falar pelo WhatsApp
             </a>
           </div>
+          <a href="#video" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sun hover:underline">
+            <Play className="h-4 w-4 fill-current" /> Ver como é a viagem (1 min)
+          </a>
         </div>
       </section>
 
@@ -62,6 +67,22 @@ function Index() {
           <p className="font-display text-xl italic text-foreground">“{SITE.slogan}”</p>
         </div>
       </Section>
+
+      <section id="video" className="scroll-mt-20 bg-secondary text-secondary-foreground">
+        <div className="mx-auto max-w-5xl px-4 py-14 md:py-20">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-sun">Em 1 minuto</p>
+          <h2 className="mt-2 text-3xl font-bold md:text-5xl">Viva a experiência K-BEÇA</h2>
+          <p className="mt-3 max-w-xl opacity-80">Veja como é a viagem pelo Rio Preguiças, entre Barreirinhas, Caburé e Atins.</p>
+          <video
+            className="mt-8 aspect-video w-full rounded-2xl bg-background/10 object-cover shadow-2xl"
+            src={videoAsset.url}
+            poster={posterAsset.url}
+            controls
+            playsInline
+            preload="none"
+          />
+        </div>
+      </section>
 
       <section id="servicos" className="scroll-mt-20 bg-sand/50">
         <Section>
