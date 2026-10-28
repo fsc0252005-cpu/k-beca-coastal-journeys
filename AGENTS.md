@@ -12,3 +12,4 @@
 ## Project rules
 - Contact, institutional data and transfer facts live only in `src/lib/site.ts`; WhatsApp message building lives in `src/lib/whatsapp.ts` (tested) — keeps data editable in one place.
 - Quote form keeps data in React state only; never persist to storage or a backend — client required no data retention in v1.
+- Real fleet photos (Cristal, Belíssima drone) are Lovable asset pointers in src/assets; never swap them for illustrative images — client requires only real operation photos.

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import estrada from "@/assets/estrada-atins.jpg";
+import cristal from "@/assets/cristal-dia.jpg.asset.json";
+import cristalSol from "@/assets/cristal-por-do-sol.jpg.asset.json";
 import { CtaBand, PageHero, PendingNote, Section } from "@/components/site/Layout";
 
 export const Route = createFileRoute("/transfer-privativo")({
@@ -17,10 +18,11 @@ export const Route = createFileRoute("/transfer-privativo")({
 function Privativo() {
   return (
     <>
-      <PageHero eyebrow="Transfer privativo · 1 a 7 lugares" title="Mais exclusividade para o seu trajeto." text="Consulte opções de transporte privativo para você e seu grupo, sem dividir com outros passageiros." image={estrada} />
+      <PageHero eyebrow="Transfer privativo · 1 a 7 lugares" title="Mais exclusividade para o seu trajeto." text="Consulte opções de transporte privativo para você e seu grupo, sem dividir com outros passageiros." image={cristal.url} />
       <Section className="grid gap-8 md:grid-cols-2">
         <div className="space-y-4 text-lg text-muted-foreground">
-          <p>A K-BEÇA Turismo oferece opções privativas de <strong className="text-foreground">1 a 7 lugares</strong>.</p>
+          <p>A K-BEÇA Turismo oferece opções privativas de <strong className="text-foreground">1 a 7 lugares</strong>, como a <strong className="text-foreground">Lancha Cristal</strong>.</p>
+          <img src={cristalSol.url} alt="Lancha Cristal ao pôr do sol no Rio Preguiças" loading="lazy" className="aspect-[4/5] w-full rounded-3xl object-cover md:aspect-[4/3]" />
           <p>Conte para nós a origem, o destino, a data e quantas pessoas viajam. A equipe verifica qual opção atende ao seu trajeto e envia o orçamento.</p>
           <PendingNote>tipos de veículo, trechos atendidos, valores e duração são informados no atendimento, conforme disponibilidade e capacidade.</PendingNote>
         </div>

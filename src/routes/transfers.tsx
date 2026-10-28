@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Users, Ship } from "lucide-react";
-import rio from "@/assets/rio-preguicas.jpg";
+import drone from "@/assets/belissima-drone.jpg.asset.json";
 import { PageHero, Section } from "@/components/site/Layout";
 import { REGULAR } from "@/lib/site";
 
@@ -23,7 +23,7 @@ function Transfers() {
   ];
   return (
     <>
-      <PageHero eyebrow="Transfers" title="Compartilhado ou exclusivo?" text="Escolha a forma de transporte que combina com a sua viagem." image={rio} />
+      <PageHero eyebrow="Transfers" title="Compartilhado ou exclusivo?" text="Escolha a forma de transporte que combina com a sua viagem." image={drone.url} />
       <Section className="grid gap-5 md:grid-cols-2">
         {opts.map((o) => (
           <Link key={o.to} to={o.to} className="group rounded-3xl border border-border bg-card p-7 shadow-card hover:border-primary">
