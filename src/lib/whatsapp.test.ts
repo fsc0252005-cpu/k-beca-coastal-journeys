@@ -7,7 +7,7 @@ describe("whatsapp", () => {
   });
 
   it("direct links say the visitor came from the official site", () => {
-    expect(decodeURIComponent(whatsappUrl().split("text=")[1])).toContain("Vim pelo site oficial");
+    expect(decodeURIComponent(whatsappUrl().split("text=")[1] ?? "")).toContain("Vim pelo site oficial");
   });
 
   it("quote message identifies the official site as origin", () => {
