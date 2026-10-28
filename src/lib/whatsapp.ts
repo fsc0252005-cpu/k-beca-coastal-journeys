@@ -69,18 +69,22 @@ export function summaryRows(q: QuoteData): [string, string][] {
   return rows;
 }
 
+export const SITE_ORIGIN_LINE = `🌐 *Origem:* Site Oficial ${SITE.name}`;
+export const DIRECT_MESSAGE = `Olá, ${SITE.name}! Vim pelo site oficial e gostaria de tirar algumas dúvidas.`;
+
 export function buildMessage(q: QuoteData) {
   const lines = summaryRows(q).map(([k, v]) => `*${k}:* ${v}`);
   return [
     `Olá, ${SITE.name}! Gostaria de solicitar disponibilidade e orçamento:`,
     "",
+    SITE_ORIGIN_LINE,
     ...lines,
     "",
     "Aguardo a confirmação de disponibilidade, valores e condições. Obrigado!",
   ].join("\n");
 }
 
-export function whatsappUrl(text?: string) {
-  const base = `https://wa.me/${SITE.whatsappNumber}`;
-  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+/** Every link carries a message identifying the site as origin. */
+export function whatsappUrl(text: string = DIRECT_MESSAGE) {
+  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }

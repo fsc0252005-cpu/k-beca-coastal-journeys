@@ -47,7 +47,7 @@ function Index() {
             <a href="#servicos" className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground hover:brightness-110">
               Conhecer os serviços <ArrowRight className="h-4 w-4" />
             </a>
-            <a href={whatsappUrl("Olá, K-BEÇA Turismo! Gostaria de informações.")} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-secondary-foreground/40 bg-background/10 px-6 py-3.5 font-semibold backdrop-blur hover:bg-background/20">
+            <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-secondary-foreground/40 bg-background/10 px-6 py-3.5 font-semibold backdrop-blur hover:bg-background/20">
               <MessageCircle className="h-4 w-4" /> Falar pelo WhatsApp
             </a>
           </div>
