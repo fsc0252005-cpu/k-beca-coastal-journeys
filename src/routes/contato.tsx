@@ -19,7 +19,7 @@ export const Route = createFileRoute("/contato")({
 
 function Contato() {
   const items = [
-    { icon: MessageCircle, label: "WhatsApp", value: SITE.whatsappDisplay, href: whatsappUrl("Olá, K-BEÇA Turismo! Gostaria de informações."), ext: true },
+    { icon: MessageCircle, label: "WhatsApp", value: SITE.whatsappDisplay, href: whatsappUrl(), ext: true },
     { icon: Mail, label: "E-mail", value: SITE.email, href: `mailto:${SITE.email}` },
     { icon: MapPin, label: "Endereço", value: SITE.address, href: SITE.mapsUrl, ext: true },
   ];
