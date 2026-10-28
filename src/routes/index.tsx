@@ -5,7 +5,8 @@ import posterAsset from "@/assets/kbeca-poster.jpg.asset.json";
 import hero from "@/assets/hero-lencois.jpg";
 import rio from "@/assets/rio-preguicas.jpg";
 import cabure from "@/assets/cabure.jpg";
-import estrada from "@/assets/estrada-atins.jpg";
+import cristal from "@/assets/cristal-dia.jpg.asset.json";
+import drone from "@/assets/belissima-drone.jpg.asset.json";
 import { Section } from "@/components/site/Layout";
 import { REGULAR, SITE } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/")({
 
 const SERVICES = [
   { to: "/transfer-regular", tag: "Compartilhado · diário", title: "Transfer regular de lancha", sub: "Barreirinhas ⇄ Atins", text: `Lancha voadeira compartilhada, todos os dias. ${REGULAR.price} ${REGULAR.priceNote}*.`, img: rio },
-  { to: "/transfer-privativo", tag: "Exclusivo · 1 a 7 lugares", title: "Transfer privativo", sub: "Para o seu grupo", text: "Transporte só para você e seus acompanhantes, conforme trajeto e disponibilidade.", img: estrada },
+  { to: "/transfer-privativo", tag: "Exclusivo · 1 a 7 lugares", title: "Transfer privativo", sub: "Para o seu grupo", text: "Transporte só para você e seus acompanhantes, a bordo da Lancha Cristal.", img: cristal.url },
   { to: "/lanchas", tag: "Grupos · até 40 lugares", title: "Fretamento de lanchas", sub: "Caburé e Atins", text: "Lancha fretada para o seu grupo, com embarcação confirmada pela equipe.", img: cabure },
 ] as const;
 
@@ -112,6 +113,28 @@ function Index() {
           </Link>
         </Section>
       </section>
+
+      <Section>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Nossa frota</p>
+        <h2 className="mt-2 text-3xl font-bold md:text-5xl">Lanchas de verdade, no Rio Preguiças.</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {[
+            { img: cristal.url, name: "Lancha Cristal", tag: "1 a 7 lugares · privativa", text: "Para famílias e pequenos grupos que querem viajar no próprio ritmo.", to: "/transfer-privativo" as const },
+            { img: drone.url, name: "Lancha Belíssima", tag: "Rio Preguiças · Atins", text: "Navegando entre as dunas, pelo caminho até Atins.", to: "/transfers" as const },
+          ].map((b) => (
+            <Link key={b.name} to={b.to} className="group overflow-hidden rounded-3xl bg-card shadow-card">
+              <div className="aspect-[4/5] overflow-hidden md:aspect-[4/3]">
+                <img src={b.img} alt={`${b.name} da K-BEÇA Turismo`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
+              <div className="p-6">
+                <p className="text-sm font-semibold text-ember">{b.tag}</p>
+                <h3 className="mt-1 text-2xl font-bold">{b.name}</h3>
+                <p className="mt-2 text-muted-foreground">{b.text}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </Section>
 
       <Section>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Como contratar</p>

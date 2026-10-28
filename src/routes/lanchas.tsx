@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import cabure from "@/assets/cabure.jpg";
-import rio from "@/assets/rio-preguicas.jpg";
+import cristalSol from "@/assets/cristal-por-do-sol.jpg.asset.json";
 import hero from "@/assets/hero-lencois.jpg";
 import { PageHero, PendingNote, Section } from "@/components/site/Layout";
 
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/lanchas")({
 
 const OPTIONS = [
   { title: "Fretamento para Caburé", img: cabure, text: "Opção de consulta para grupos que desejam uma lancha exclusiva com destino a Caburé. Percurso, duração e valor são definidos no atendimento." },
-  { title: "Fretamento Barreirinhas ⇄ Atins", img: rio, text: "Lancha privativa só para o seu grupo no trecho — diferente do transfer regular, que é compartilhado e tem horários fixos." },
+  { title: "Fretamento Barreirinhas ⇄ Atins", img: cristalSol.url, text: "Lancha privativa só para o seu grupo no trecho — diferente do transfer regular, que é compartilhado e tem horários fixos." },
   { title: "Lanchas de maior capacidade", img: hero, text: "A agência informa lanchas de até 40 lugares, sujeitas à confirmação da embarcação e do trajeto." },
 ];
 
