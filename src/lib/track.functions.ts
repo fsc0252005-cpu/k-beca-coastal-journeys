@@ -23,9 +23,9 @@ export const trackEvent = createServerFn({ method: "POST" })
       const req = getRequest();
       const cf = ((req as unknown as { cf?: Record<string, unknown> }).cf) ?? {};
       const h = req.headers;
-      const city = dec(cf.city) ?? dec(h.get("cf-ipcity"));
-      const region = dec(cf.region) ?? dec(h.get("cf-region"));
-      const country = dec(cf.country) ?? dec(h.get("cf-ipcountry"));
+      const city = dec(cf["city"]) ?? dec(h.get("cf-ipcity"));
+      const region = dec(cf["region"]) ?? dec(h.get("cf-region"));
+      const country = dec(cf["country"]) ?? dec(h.get("cf-ipcountry"));
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       await supabaseAdmin.from("site_events").insert({
         visitor_id: data.visitor_id,
