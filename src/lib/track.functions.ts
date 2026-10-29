@@ -27,7 +27,17 @@ export const trackEvent = createServerFn({ method: "POST" })
       const region = dec(cf.region) ?? dec(h.get("cf-region"));
       const country = dec(cf.country) ?? dec(h.get("cf-ipcountry"));
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      await supabaseAdmin.from("site_events").insert({ ...data, city, region, country });
+      await supabaseAdmin.from("site_events").insert({
+        visitor_id: data.visitor_id,
+        event_type: data.event_type,
+        path: data.path,
+        label: data.label ?? null,
+        referrer: data.referrer ?? null,
+        device: data.device ?? null,
+        city,
+        region,
+        country,
+      });
     } catch {
       // silencioso
     }
