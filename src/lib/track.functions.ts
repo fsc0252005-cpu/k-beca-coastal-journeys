@@ -23,9 +23,31 @@ export const trackEvent = createServerFn({ method: "POST" })
       const req = getRequest();
       const cf = ((req as unknown as { cf?: Record<string, unknown> }).cf) ?? {};
       const h = req.headers;
-      const city = dec(cf["city"]) ?? dec(h.get("cf-ipcity"));
-      const region = dec(cf["region"]) ?? dec(h.get("cf-region"));
-      const country = dec(cf["country"]) ?? dec(h.get("cf-ipcountry"));
+      const first = (...vals: unknown[]) => {
+        for (const v of vals) { const d = dec(v); if (d && d !== "XX") return d; }
+        return null;
+      };
+      let city = first(cf["city"], h.get("cf-ipcity"), h.get("x-vercel-ip-city"), h.get("x-city"));
+      let region = first(cf["region"], h.get("cf-region"), h.get("cf-ipregion"), h.get("x-vercel-ip-country-region"), h.get("x-region"));
+      let country = first(cf["country"], h.get("cf-ipcountry"), h.get("x-vercel-ip-country"), h.get("x-country"));
+
+      // Fallback: geolocalização aproximada pelo IP quando a rede não informa cidade
+      if (!city) {
+        const ip = first(h.get("cf-connecting-ip"), h.get("x-real-ip"), h.get("x-forwarded-for")?.split(",")[0]?.trim());
+        if (ip) {
+          try {
+            const res = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?fields=success,city,region,country_code`, {
+              signal: AbortSignal.timeout(1500),
+            });
+            const j = (await res.json()) as { success?: boolean; city?: string; region?: string; country_code?: string };
+            if (j.success) {
+              city = j.city || city;
+              region = region ?? (j.region || null);
+              country = country ?? (j.country_code || null);
+            }
+          } catch { /* ignora */ }
+        }
+      }
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       await supabaseAdmin.from("site_events").insert({
         visitor_id: data.visitor_id,
