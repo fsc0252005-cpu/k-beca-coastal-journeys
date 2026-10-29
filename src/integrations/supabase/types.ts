@@ -44,6 +44,48 @@ export type Database = {
         }
         Relationships: []
       }
+      site_events: {
+        Row: {
+          city: string | null
+          country: string | null
+          created_at: string
+          device: string | null
+          event_type: string
+          id: string
+          label: string | null
+          path: string | null
+          referrer: string | null
+          region: string | null
+          visitor_id: string | null
+        }
+        Insert: {
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          event_type: string
+          id?: string
+          label?: string | null
+          path?: string | null
+          referrer?: string | null
+          region?: string | null
+          visitor_id?: string | null
+        }
+        Update: {
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          event_type?: string
+          id?: string
+          label?: string | null
+          path?: string | null
+          referrer?: string | null
+          region?: string | null
+          visitor_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
