@@ -29,11 +29,10 @@ function getGeo(): Promise<Geo> {
     try {
       const res = await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: AbortSignal.timeout(2500) });
       const j = (await res.json()) as { city?: string; region?: string; country_code?: string };
-      const geo: Geo = {
-        city: j.city?.slice(0, 100) || undefined,
-        region: j.region?.slice(0, 100) || undefined,
-        country: j.country_code?.slice(0, 10) || undefined,
-      };
+      const geo: Geo = {};
+      if (j.city) geo.city = j.city.slice(0, 100);
+      if (j.region) geo.region = j.region.slice(0, 100);
+      if (j.country_code) geo.country = j.country_code.slice(0, 10);
       try { sessionStorage.setItem("kb_geo", JSON.stringify(geo)); } catch { /* ignora */ }
       return geo;
     } catch {
