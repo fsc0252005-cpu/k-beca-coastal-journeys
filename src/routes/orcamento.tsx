@@ -5,7 +5,7 @@ import { REGULAR, SERVICE_LABELS, type Direction, type ServiceId } from "@/lib/s
 import { buildMessage, emptyQuote, summaryRows, whatsappUrl, type QuoteData } from "@/lib/whatsapp";
 import { saveQuoteSilently } from "@/lib/save-quote";
 
-const IDS = Object.keys(SERVICE_LABELS) as ServiceId[];
+const IDS = (Object.keys(SERVICE_LABELS) as ServiceId[]).filter((id) => id !== "outros");
 
 export const Route = createFileRoute("/orcamento")({
   validateSearch: (s: Record<string, unknown>): { servico?: ServiceId } =>

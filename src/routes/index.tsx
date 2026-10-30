@@ -107,10 +107,6 @@ function Index() {
             ))}
           </div>
           <p className="mt-6 text-xs text-muted-foreground">* Valor informado pela agência, sujeito a confirmação no atendimento.</p>
-          <Link to="/outros-servicos" className="mt-8 flex items-center justify-between rounded-2xl border border-border bg-background p-5 hover:border-primary">
-            <span><strong className="block">Procura outro serviço?</strong><span className="text-sm text-muted-foreground">Pergunte à equipe sobre outras opções na região.</span></span>
-            <ArrowRight className="h-5 w-5 text-primary" />
-          </Link>
         </Section>
       </section>
 
