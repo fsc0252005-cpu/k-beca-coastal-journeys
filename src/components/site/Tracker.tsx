@@ -15,17 +15,41 @@ function visitorId() {
   }
 }
 
-function send(event_type: "page_view" | "click", label?: string) {
+type Geo = { city?: string; region?: string; country?: string };
+let geoPromise: Promise<Geo> | null = null;
+
+// Localização aproximada pelo IP, silenciosa (sem GPS, sem aviso). Uma vez por sessão.
+function getGeo(): Promise<Geo> {
+  if (geoPromise) return geoPromise;
+  geoPromise = (async () => {
+    try {
+      const cached = sessionStorage.getItem("kb_geo");
+      if (cached) return JSON.parse(cached) as Geo;
+    } catch { /* ignora */ }
+    try {
+      const res = await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: AbortSignal.timeout(2500) });
+      const j = (await res.json()) as { city?: string; region?: string; country_code?: string };
+      const geo: Geo = {
+        city: j.city?.slice(0, 100) || undefined,
+        region: j.region?.slice(0, 100) || undefined,
+        country: j.country_code?.slice(0, 10) || undefined,
+      };
+      try { sessionStorage.setItem("kb_geo", JSON.stringify(geo)); } catch { /* ignora */ }
+      return geo;
+    } catch {
+      return {};
+    }
+  })();
+  return geoPromise;
+}
+
+async function send(event_type: "page_view" | "click", label?: string) {
   const device = window.innerWidth < 768 ? "mobile" : "desktop";
+  const path = window.location.pathname.slice(0, 300);
+  const referrer = document.referrer.slice(0, 300) || undefined;
+  const geo = await getGeo();
   trackEvent({
-    data: {
-      visitor_id: visitorId(),
-      event_type,
-      path: window.location.pathname.slice(0, 300),
-      label: label?.slice(0, 200),
-      referrer: document.referrer.slice(0, 300) || undefined,
-      device,
-    },
+    data: { visitor_id: visitorId(), event_type, path, label: label?.slice(0, 200), referrer, device, ...geo },
   }).catch(() => {});
 }
 
