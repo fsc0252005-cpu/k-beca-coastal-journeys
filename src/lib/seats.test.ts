@@ -13,9 +13,9 @@ describe("nextSeats (urgency counter rule)", () => {
     expect(nextSeats(7, 4)).toBe(SEATS_MAX);
   });
 
-  it("keeps counting down while at or above the reset threshold", () => {
-    expect(nextSeats(7, 1)).toBe(6);
-    expect(nextSeats(SEATS_RESET_THRESHOLD + 1, 1)).toBe(SEATS_RESET_THRESHOLD);
+  it("keeps counting down while above the reset threshold", () => {
+    expect(nextSeats(8, 1)).toBe(7);
+    expect(nextSeats(SEATS_RESET_THRESHOLD + 2, 1)).toBe(SEATS_RESET_THRESHOLD + 1);
   });
 
   it("treats invalid passenger counts as a single seat", () => {

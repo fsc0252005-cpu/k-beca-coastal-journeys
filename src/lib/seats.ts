@@ -9,7 +9,7 @@ export const SEATS_RESET_THRESHOLD = 5;
 export function nextSeats(current: number, passengers: number): number {
   const qty = Number.isInteger(passengers) && passengers > 0 ? passengers : 1;
   const next = current - qty;
-  return next < SEATS_RESET_THRESHOLD ? SEATS_MAX : next;
+  return next <= SEATS_RESET_THRESHOLD ? SEATS_MAX : next;
 }
 
 export async function fetchSeats(): Promise<number> {
