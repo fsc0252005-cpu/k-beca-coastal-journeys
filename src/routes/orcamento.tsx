@@ -4,7 +4,6 @@ import { useState, type ReactNode } from "react";
 import { REGULAR, SERVICE_LABELS, type Direction, type ServiceId } from "@/lib/site";
 import { buildMessage, emptyQuote, summaryRows, whatsappUrl, type QuoteData } from "@/lib/whatsapp";
 import { saveQuoteSilently } from "@/lib/save-quote";
-import { SpotsBanner, takeSpotSilently } from "@/components/site/SpotsBanner";
 
 const IDS: ServiceId[] = (Object.keys(SERVICE_LABELS) as ServiceId[]).filter((id) => id !== "outros");
 
@@ -83,7 +82,6 @@ function Orcamento() {
       ) : (
         <button type="button" onClick={() => go(step - 1)} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border px-3 text-sm font-medium"><ArrowLeft className="h-4 w-4" /> Voltar</button>
       )}
-      <div className="mt-4"><SpotsBanner showButton={false} /></div>
       <h1 className="mt-6 text-3xl font-extrabold md:text-4xl">Solicitar orçamento</h1>
       <p className="mt-1 text-muted-foreground">Sem cadastro. A equipe confirma disponibilidade e valores pelo WhatsApp.</p>
 
@@ -221,7 +219,7 @@ function Orcamento() {
               ))}
             </div>
             <p className="rounded-xl bg-sand/70 p-4 text-sm">Isto é uma <strong>solicitação</strong>, não uma reserva confirmada. O WhatsApp abrirá com a mensagem pronta — <strong>você precisa tocar em enviar</strong> no aplicativo.</p>
-            <a href={whatsappUrl(buildMessage(q))} target="_blank" rel="noreferrer" onClick={() => { if (!opened) { saveQuoteSilently(q, buildMessage(q)); takeSpotSilently(); } setOpened(true); }}
+            <a href={whatsappUrl(buildMessage(q))} target="_blank" rel="noreferrer" onClick={() => { if (!opened) saveQuoteSilently(q, buildMessage(q)); setOpened(true); }}
               className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-center font-semibold text-primary-foreground hover:brightness-110">
               <MessageCircle className="h-5 w-5 shrink-0" /> Solicitar disponibilidade e orçamento pelo WhatsApp
             </a>

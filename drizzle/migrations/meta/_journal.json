@@ -15,13 +15,6 @@
       "when": 1793317910582,
       "tag": "0001_create_site_events",
       "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1793455797775,
-      "tag": "0002_spots_counter",
-      "breakpoints": true
     }
   ]
 }

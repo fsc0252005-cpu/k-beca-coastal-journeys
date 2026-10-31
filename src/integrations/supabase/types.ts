@@ -86,31 +86,12 @@ export type Database = {
         }
         Relationships: []
       }
-      spots_counter: {
-        Row: {
-          id: number
-          spots: number
-          updated_at: string
-        }
-        Insert: {
-          id?: number
-          spots?: number
-          updated_at?: string
-        }
-        Update: {
-          id?: number
-          spots?: number
-          updated_at?: string
-        }
-        Relationships: []
-      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      get_spots: { Args: never; Returns: number }
-      take_spot: { Args: never; Returns: number }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never
