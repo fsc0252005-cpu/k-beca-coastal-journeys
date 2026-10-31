@@ -1,3 +1,4 @@
+import { SpotsBanner } from "@/components/site/SpotsBanner";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, Play } from "lucide-react";
 import videoAsset from "@/assets/kbeca-video.mp4.asset.json";
