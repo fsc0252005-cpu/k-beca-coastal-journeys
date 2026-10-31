@@ -4,6 +4,8 @@ import { useState, type ReactNode } from "react";
 import { REGULAR, SERVICE_LABELS, type Direction, type ServiceId } from "@/lib/site";
 import { buildMessage, emptyQuote, summaryRows, whatsappUrl, type QuoteData } from "@/lib/whatsapp";
 import { saveQuoteSilently } from "@/lib/save-quote";
+import { decrementSeatsSilently } from "@/lib/seats";
+import { SeatsCounter } from "@/components/site/SeatsCounter";
 
 const IDS: ServiceId[] = (Object.keys(SERVICE_LABELS) as ServiceId[]).filter((id) => id !== "outros");
 
@@ -84,6 +86,7 @@ function Orcamento() {
       )}
       <h1 className="mt-6 text-3xl font-extrabold md:text-4xl">Solicitar orçamento</h1>
       <p className="mt-1 text-muted-foreground">Sem cadastro. A equipe confirma disponibilidade e valores pelo WhatsApp.</p>
+      <div className="mt-4"><SeatsCounter /></div>
 
       <ol className="mt-6 grid grid-cols-4 gap-2" aria-label="Etapas">
         {STEPS.map((s, i) => (
@@ -219,7 +222,7 @@ function Orcamento() {
               ))}
             </div>
             <p className="rounded-xl bg-sand/70 p-4 text-sm">Isto é uma <strong>solicitação</strong>, não uma reserva confirmada. O WhatsApp abrirá com a mensagem pronta — <strong>você precisa tocar em enviar</strong> no aplicativo.</p>
-            <a href={whatsappUrl(buildMessage(q))} target="_blank" rel="noreferrer" onClick={() => { if (!opened) saveQuoteSilently(q, buildMessage(q)); setOpened(true); }}
+            <a href={whatsappUrl(buildMessage(q))} target="_blank" rel="noreferrer" onClick={() => { if (!opened) { saveQuoteSilently(q, buildMessage(q)); decrementSeatsSilently(Number(q.passageiros) || 1); } setOpened(true); }}
               className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-center font-semibold text-primary-foreground hover:brightness-110">
               <MessageCircle className="h-5 w-5 shrink-0" /> Solicitar disponibilidade e orçamento pelo WhatsApp
             </a>
