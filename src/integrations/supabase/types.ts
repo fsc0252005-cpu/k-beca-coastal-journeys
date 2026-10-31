@@ -86,6 +86,24 @@ export type Database = {
         }
         Relationships: []
       }
+      site_seats: {
+        Row: {
+          id: boolean
+          seats_remaining: number
+          updated_at: string
+        }
+        Insert: {
+          id?: boolean
+          seats_remaining?: number
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          seats_remaining?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       spots_counter: {
         Row: {
           id: number
