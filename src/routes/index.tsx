@@ -8,6 +8,7 @@ import cabure from "@/assets/cabure.jpg";
 import cristal from "@/assets/cristal-dia.jpg.asset.json";
 import drone from "@/assets/belissima-drone.jpg.asset.json";
 import { Section } from "@/components/site/Layout";
+import { SeatsCounter } from "@/components/site/SeatsCounter";
 import { REGULAR, SITE } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -94,6 +95,7 @@ function Index() {
         <Section>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Serviços</p>
           <h2 className="mt-2 max-w-xl text-3xl font-bold md:text-5xl">Escolha como quer se deslocar.</h2>
+          <div className="mt-5"><SeatsCounter /></div>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {SERVICES.map((s, i) => (
               <Link key={s.to} to={s.to} className="group overflow-hidden rounded-3xl bg-card shadow-card transition hover:-translate-y-1">
