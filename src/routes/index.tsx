@@ -92,6 +92,7 @@ function Index() {
 
       <section id="servicos" className="scroll-mt-20 bg-sand/50">
         <Section>
+          <div className="mb-10"><SpotsBanner /></div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Serviços</p>
           <h2 className="mt-2 max-w-xl text-3xl font-bold md:text-5xl">Escolha como quer se deslocar.</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-2">

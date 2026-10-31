@@ -82,6 +82,7 @@ function Orcamento() {
       ) : (
         <button type="button" onClick={() => go(step - 1)} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border px-3 text-sm font-medium"><ArrowLeft className="h-4 w-4" /> Voltar</button>
       )}
+      <div className="mt-4"><SpotsBanner showButton={false} /></div>
       <h1 className="mt-6 text-3xl font-extrabold md:text-4xl">Solicitar orçamento</h1>
       <p className="mt-1 text-muted-foreground">Sem cadastro. A equipe confirma disponibilidade e valores pelo WhatsApp.</p>
 
