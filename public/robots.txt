@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://k-beca-coastal-journeys.lovable.app/sitemap.xml
+Sitemap: https://kbecaturismo.com.br/sitemap.xml
