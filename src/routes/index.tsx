@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "K-BEÇA Turismo — Sua aventura pelos Lençóis começa aqui" },
-      { name: "google-site-verification", content: "CfJt8uoz1HNeu_IdAbdZNnO8Na3SSPVBqdEmeDhIm0s" },
+      { name: "google-site-verification", content: "m-2v3c5W29VU7Z7_EClvvyyrpsDnGiZ6enxa_Ax4aAs" },
       { name: "description", content: "Transfer regular de lancha Barreirinhas ⇄ Atins, transfers privativos e fretamento de lanchas. Solicite orçamento pelo WhatsApp." },
       { property: "og:title", content: "K-BEÇA Turismo — Sua aventura pelos Lençóis começa aqui" },
       { property: "og:description", content: "Transportes e fretamentos entre Barreirinhas, Atins e região." },
