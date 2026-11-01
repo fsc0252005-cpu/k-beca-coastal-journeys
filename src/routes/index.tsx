@@ -41,12 +41,12 @@ function Index() {
       <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-secondary text-secondary-foreground">
         <img src={hero} alt="Dunas e lagoas dos Lençóis Maranhenses" className="absolute inset-0 -z-10 h-full w-full object-cover" width={1920} height={1088} fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-secondary via-secondary/45 to-transparent" />
-        <div className="mx-auto w-full max-w-6xl px-4 pb-12 md:pb-20">
+        <div className="mx-auto w-full max-w-6xl px-4 pb-6 md:pb-20">
           <p className="inline-flex rounded-full bg-background/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sun backdrop-blur">Barreirinhas · Atins · Lençóis</p>
-          <h1 className="mt-4 max-w-3xl text-[2.6rem] font-extrabold leading-[1.02] md:text-7xl">
+          <h1 className="mt-3 max-w-3xl text-[2.2rem] font-extrabold leading-[1.02] md:mt-4 md:text-7xl">
             Sua aventura pelos Lençóis <span className="text-sun">começa aqui.</span>
           </h1>
-          <p className="mt-4 max-w-xl text-base opacity-90 md:text-lg">
+          <p className="mt-3 max-w-xl text-base opacity-90 md:mt-4 md:text-lg">
             Conheça as opções de transporte e fretamento da K-BEÇA Turismo entre Barreirinhas, Atins e a região.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
