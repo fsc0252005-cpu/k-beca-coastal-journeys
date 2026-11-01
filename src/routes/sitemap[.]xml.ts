@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const BASE_URL = "https://k-beca-coastal-journeys.lovable.app";
+const BASE_URL = "https://kbecaturismo.com.br";
 const PATHS = [
   "/",
   "/transfers",
