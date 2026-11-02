@@ -38,7 +38,7 @@ const SERVICES = [
 function Index() {
   return (
     <>
-      <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-secondary text-secondary-foreground">
+      <section className="relative isolate flex min-h-[72svh] items-end md:min-h-[88svh] overflow-hidden bg-secondary text-secondary-foreground">
         <img src={hero} alt="Dunas e lagoas dos Lençóis Maranhenses" className="absolute inset-0 -z-10 h-full w-full object-cover" width={1920} height={1088} fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-secondary via-secondary/45 to-transparent" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-6 md:pb-20">
@@ -49,7 +49,7 @@ function Index() {
           <p className="mt-3 max-w-xl text-base opacity-90 md:mt-4 md:text-lg">
             Conheça as opções de transporte e fretamento da K-BEÇA Turismo entre Barreirinhas, Atins e a região.
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row md:mt-7 md:gap-3">
             <a href="#servicos" className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground hover:brightness-110">
               Conhecer os serviços <ArrowRight className="h-4 w-4" />
             </a>
@@ -57,7 +57,7 @@ function Index() {
               <MessageCircle className="h-4 w-4" /> Falar pelo WhatsApp
             </a>
           </div>
-          <a href="#video" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sun hover:underline">
+          <a href="#video" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sun md:mt-5 hover:underline">
             <Play className="h-4 w-4 fill-current" /> Ver como é a viagem (1 min)
           </a>
         </div>
