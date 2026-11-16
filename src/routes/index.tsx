@@ -8,6 +8,7 @@ import cabure from "@/assets/cabure.jpg";
 import cristal from "@/assets/cristal-dia.jpg.asset.json";
 import drone from "@/assets/belissima-drone.jpg.asset.json";
 import { Section } from "@/components/site/Layout";
+import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { SeatsCounter } from "@/components/site/SeatsCounter";
 import { REGULAR, SITE } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -138,6 +139,14 @@ function Index() {
           ))}
         </div>
       </Section>
+
+      <section className="bg-sand/50">
+        <Section>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Avaliações no Google</p>
+          <h2 className="mt-2 text-3xl font-bold md:text-5xl">Quem viajou com a gente.</h2>
+          <GoogleReviews />
+        </Section>
+      </section>
 
       <Section>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Como contratar</p>
