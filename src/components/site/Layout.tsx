@@ -88,7 +88,7 @@ export function Footer() {
           Site por{" "}
           <a
             className="font-semibold underline-offset-2 hover:text-sun hover:underline"
-            href={`https://wa.me/5598984409878?text=${encodeURIComponent("Olá, J.Cardoso! Vi o site da K-BEÇA Turismo e gostaria de fazer um orçamento de site.")}`}
+            href={`https://wa.me/559884409878?text=${encodeURIComponent("Olá, J.Cardoso! Vi o site da K-BEÇA Turismo e gostaria de fazer um orçamento de site.")}`}
             target="_blank"
             rel="noreferrer"
           >
