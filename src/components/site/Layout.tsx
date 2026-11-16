@@ -84,6 +84,17 @@ export function Footer() {
       </div>
       <div className="border-t border-secondary-foreground/10 px-4 py-5 text-center text-xs opacity-60">
         {SITE.name} · CNPJ {SITE.cnpj} · Imagens ilustrativas da região.
+        <span className="mt-1 block">
+          Site por{" "}
+          <a
+            className="font-semibold underline-offset-2 hover:text-sun hover:underline"
+            href={`https://wa.me/5598984409878?text=${encodeURIComponent("Olá, J.Cardoso! Vi o site da K-BEÇA Turismo e gostaria de fazer um orçamento de site.")}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            J.Cardoso
+          </a>
+        </span>
       </div>
     </footer>
   );
