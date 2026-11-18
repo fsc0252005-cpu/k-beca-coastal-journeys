@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, MessageCircle, Pencil } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { REGULAR, SERVICE_LABELS, type Direction, type ServiceId } from "@/lib/site";
+import { RESERVA_TEXT } from "@/lib/site";
 import { buildMessage, emptyQuote, summaryRows, whatsappUrl, type QuoteData } from "@/lib/whatsapp";
 import { saveQuoteSilently } from "@/lib/save-quote";
 import { decrementSeatsSilently } from "@/lib/seats";
@@ -222,6 +223,7 @@ function Orcamento() {
               ))}
             </div>
             <p className="rounded-xl bg-sand/70 p-4 text-sm">Isto é uma <strong>solicitação</strong>, não uma reserva confirmada. O WhatsApp abrirá com a mensagem pronta — <strong>você precisa tocar em enviar</strong> no aplicativo.</p>
+            <p className="rounded-2xl border border-primary/30 bg-primary/5 p-4 text-sm font-medium text-foreground">💳 {RESERVA_TEXT}</p>
             <a href={whatsappUrl(buildMessage(q))} target="_blank" rel="noreferrer" onClick={() => { if (!opened) { saveQuoteSilently(q, buildMessage(q)); decrementSeatsSilently(Number(q.passageiros) || 1); } setOpened(true); }}
               className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-center font-semibold text-primary-foreground hover:brightness-110">
               <MessageCircle className="h-5 w-5 shrink-0" /> Solicitar disponibilidade e orçamento pelo WhatsApp

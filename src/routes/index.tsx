@@ -10,7 +10,7 @@ import drone from "@/assets/belissima-drone.jpg.asset.json";
 import { Section } from "@/components/site/Layout";
 import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { SeatsCounter } from "@/components/site/SeatsCounter";
-import { REGULAR, SITE } from "@/lib/site";
+import { REGULAR, RESERVA_TEXT, SITE } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/")({
@@ -31,8 +31,8 @@ export const Route = createFileRoute("/")({
 });
 
 const SERVICES = [
-  { to: "/transfer-regular", tag: "Compartilhado · diário", title: "Transfer regular de lancha", sub: "Barreirinhas ⇄ Atins", text: `Lancha voadeira compartilhada, todos os dias. ${REGULAR.price} ${REGULAR.priceNote}*.`, img: rio },
-  { to: "/transfer-privativo", tag: "Exclusivo · 1 a 7 lugares", title: "Transfer privativo", sub: "Para o seu grupo", text: "Transporte só para você e seus acompanhantes, a bordo da Lancha Cristal.", img: cristal.url },
+  { to: "/transfer-regular", tag: "Compartilhado · diário", title: "Transfer regular de lancha", sub: "Barreirinhas ⇄ Atins", text: `Lancha voadeira compartilhada, todos os dias. ${REGULAR.price} ${REGULAR.priceNote}, com traslado 4x4 incluso em Atins.`, img: rio },
+  { to: "/transfer-privativo", tag: "Exclusivo · 1 a 7 lugares", title: "Transfer privativo", sub: "Para o seu grupo", text: "Transporte só para você e seus acompanhantes, a bordo da Lancha Cristal. A partir de R$ 700 por trecho.", img: cristal.url },
   { to: "/lanchas", tag: "Grupos · até 40 lugares", title: "Fretamento de lanchas", sub: "Caburé e Atins", text: "Lancha fretada para o seu grupo, com embarcação confirmada pela equipe.", img: cabure },
 ] as const;
 
@@ -114,8 +114,7 @@ function Index() {
               </Link>
             ))}
           </div>
-          <p className="mt-6 text-xs text-muted-foreground">* Valor informado pela agência, sujeito a confirmação no atendimento.</p>
-        </Section>
+                  </Section>
       </section>
 
       <Section>
@@ -160,6 +159,7 @@ function Index() {
           ))}
         </ol>
         <p className="mt-6 max-w-2xl text-muted-foreground">A equipe da K-BEÇA confirma disponibilidade, valores e condições antes da contratação. Enviar a solicitação não garante reserva.</p>
+        <div className="mt-4 max-w-2xl"><p className="rounded-2xl border border-primary/30 bg-primary/5 p-4 text-sm font-medium text-foreground">💳 {RESERVA_TEXT}</p></div>
         <Link to="/orcamento" className="mt-6 inline-flex h-12 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:brightness-110">Solicitar orçamento</Link>
       </Section>
     </>

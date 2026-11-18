@@ -18,8 +18,8 @@ export const Route = createFileRoute("/transfers")({
 
 function Transfers() {
   const opts = [
-    { to: "/transfer-regular" as const, icon: Ship, title: "Transfer regular de lancha", text: `Compartilhado, Barreirinhas ⇄ Atins, todos os dias. ${REGULAR.price} ${REGULAR.priceNote} (em validação).` },
-    { to: "/transfer-privativo" as const, icon: Users, title: "Transfer privativo", text: "Exclusivo para o seu grupo, de 1 a 7 lugares. Trajeto e valores sob consulta." },
+    { to: "/transfer-regular" as const, icon: Ship, title: "Transfer regular de lancha", text: `Compartilhado, Barreirinhas ⇄ Atins, todos os dias. ${REGULAR.price} ${REGULAR.priceNote} Traslado 4x4 incluso em Atins.` },
+    { to: "/transfer-privativo" as const, icon: Users, title: "Transfer privativo", text: "Exclusivo para o seu grupo, de 1 a 7 lugares. A partir de R$ 700 por trecho." },
   ];
   return (
     <>

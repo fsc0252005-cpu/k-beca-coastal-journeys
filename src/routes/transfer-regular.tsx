@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Clock, Luggage, MapPin, Info, Ship } from "lucide-react";
 import rio from "@/assets/rio-preguicas.jpg";
-import { PageHero, PendingNote, Section } from "@/components/site/Layout";
-import { REGULAR } from "@/lib/site";
+import { PageHero, Section } from "@/components/site/Layout";
+import { REGULAR, RESERVA_TEXT, TRASLADO_4X4 } from "@/lib/site";
 
 export const Route = createFileRoute("/transfer-regular")({
   head: () => ({
@@ -33,13 +33,14 @@ function Regular() {
       <Section className="space-y-5">
         <div className="flex flex-col gap-4 rounded-3xl bg-secondary p-6 text-secondary-foreground md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-sm opacity-70">Valor informado</p>
+            <p className="text-sm opacity-70">Valor por pessoa</p>
             <p className="font-display text-5xl font-extrabold text-sun">{REGULAR.price}</p>
             <p className="opacity-80">{REGULAR.priceNote}</p>
           </div>
           <Link to="/orcamento" search={{ servico: "regular" }} className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:brightness-110">Solicitar este transfer</Link>
         </div>
-        <PendingNote>valor, horários e condições foram extraídos do documento da agência e serão confirmados no atendimento.</PendingNote>
+        <div className="rounded-3xl border-2 border-sun bg-sun/10 p-6"><p className="text-xl font-bold">🚙 Diferencial K-BEÇA: traslado 4x4 incluso em Atins</p><p className="mt-2 text-muted-foreground">Você não fica a pé na areia com as malas. {TRASLADO_4X4}</p></div>
+        <p className="rounded-2xl border border-primary/30 bg-primary/5 p-4 text-sm font-medium text-foreground">💳 {RESERVA_TEXT}</p>
 
         <div className="grid gap-5 md:grid-cols-2">
           <Block icon={Ship} title="Sobre o transfer">
@@ -52,8 +53,8 @@ function Regular() {
             ))}
           </Block>
           <Block icon={MapPin} title="Pontos de embarque">
-            <p><strong className="text-foreground">Atins → Barreirinhas:</strong> embarque no {d["atins-bhs"].boarding}; desembarque na {d["atins-bhs"].landing}. Traslado da hospedagem em Atins até o porto.</p>
-            <p><strong className="text-foreground">Barreirinhas → Atins:</strong> embarque na {d["bhs-atins"].boarding}; desembarque no {d["bhs-atins"].landing}. Traslado do porto até a casa, hotel ou pousada em Atins.</p>
+            <p><strong className="text-foreground">Atins → Barreirinhas:</strong> embarque no {d["atins-bhs"].boarding}; desembarque na {d["atins-bhs"].landing}. Traslado 4x4 incluso da sua pousada em Atins até o porto.</p>
+            <p><strong className="text-foreground">Barreirinhas → Atins:</strong> embarque na {d["bhs-atins"].boarding}; desembarque no {d["bhs-atins"].landing}. Traslado 4x4 incluso do porto até a porta da casa, hotel ou pousada em Atins.</p>
             <p>Não há traslado da hospedagem em Barreirinhas até o ponto de embarque.</p>
           </Block>
           <Block icon={Luggage} title="Bagagem">

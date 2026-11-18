@@ -22,7 +22,7 @@ export const SERVICE_LABELS: Record<ServiceId, string> = {
   outros: "Consulta sobre outros serviços",
 };
 
-// Values taken from the agency's transfer document — pending commercial validation.
+// Values confirmed by the agency.
 export const REGULAR = {
   price: "R$ 90",
   priceNote: "por pessoa, por trecho",
@@ -43,3 +43,9 @@ export const REGULAR = {
 } as const;
 
 export type Direction = keyof typeof REGULAR.directions;
+
+// Confirmed by the agency (Nov 2026).
+export const RESERVA_TEXT =
+  "Reserva garantida com sinal de 50% (Pix ou cartão). Os 50% restantes são pagos no embarque.";
+export const TRASLADO_4X4 =
+  "Em Atins, o traslado 4x4 da lancha até a porta da sua pousada (e da pousada até o porto, na volta) já está incluso na passagem.";
