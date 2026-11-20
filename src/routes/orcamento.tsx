@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, MessageCircle, Pencil } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { ArrowLeft, Check, MessageCircle, Minus, Pencil, Plus } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 import { REGULAR, SERVICE_LABELS, type Direction, type ServiceId } from "@/lib/site";
 import { RESERVA_TEXT } from "@/lib/site";
+import { nextPax, paxLimit } from "@/lib/pax";
 import { buildMessage, emptyQuote, summaryRows, whatsappUrl, type QuoteData } from "@/lib/whatsapp";
 import { saveQuoteSilently } from "@/lib/save-quote";
 import { decrementSeatsSilently } from "@/lib/seats";
@@ -76,7 +77,12 @@ function Orcamento() {
   const go = (n: number) => { setStep(n); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const next = () => { const e = validate(step, q); setErrors(e); if (Object.values(e).some(Boolean)) return; go(step + 1); };
   const reset = () => { setQ(emptyQuote()); setOpened(false); setErrors({}); go(0); };
-  const pax = q.servico === "privativo" ? 7 : 40;
+  const pax = paxLimit(q.servico);
+
+  // The stepper always shows a real number, so fill 1 as soon as a service needs passengers.
+  useEffect(() => {
+    if (q.servico && q.servico !== "outros" && !q.passageiros) setQ((p) => ({ ...p, passageiros: "1" }));
+  }, [q.servico, q.passageiros]);
 
   return (
     <div className="mx-auto max-w-2xl px-4 pb-24 pt-6">
@@ -154,7 +160,7 @@ function Orcamento() {
                   </div>
                   {errors.sentido && <span role="alert" className="mt-1 block text-sm text-destructive">{errors.sentido}</span>}
                 </fieldset>
-                <DatePax q={q} t={t} errors={errors} max={pax} />
+                <DatePax q={q} t={t} set={set} errors={errors} max={pax} />
                 <Field label="Local de embarque"><input className={inputCls} {...t("embarque")} /></Field>
                 <Field label="Local de desembarque"><input className={inputCls} {...t("desembarque")} /></Field>
                 <Field label="Hospedagem em Atins" optional><input className={inputCls} placeholder="Nome da pousada/hotel" {...t("hospedagem")} /></Field>
@@ -167,7 +173,7 @@ function Orcamento() {
                   <Field label="Origem" error={errors.origem}><input className={inputCls} {...t("origem")} /></Field>
                   <Field label="Destino" error={errors.destino}><input className={inputCls} {...t("destino")} /></Field>
                 </div>
-                <DatePax q={q} t={t} errors={errors} max={pax} />
+                <DatePax q={q} t={t} set={set} errors={errors} max={pax} />
                 <Field label="Local de embarque" error={errors.embarque}><input className={inputCls} {...t("embarque")} /></Field>
               </>
             )}
@@ -178,7 +184,7 @@ function Orcamento() {
                     <option value="">Selecione</option><option>Caburé</option><option>Barreirinhas ⇄ Atins</option><option>Outro (descrever nas observações)</option>
                   </select>
                 </Field>
-                <DatePax q={q} t={t} errors={errors} max={pax} />
+                <DatePax q={q} t={t} set={set} errors={errors} max={pax} />
                 <label className="flex items-center gap-3 rounded-xl border border-input bg-card p-4">
                   <input type="checkbox" className="h-5 w-5 accent-[var(--primary)]" checked={q.exclusivo} onChange={(e) => set("exclusivo", e.target.checked)} />
                   <span>Quero fretamento exclusivo para o meu grupo</span>
@@ -249,11 +255,27 @@ function Orcamento() {
   );
 }
 
-function DatePax({ q, t, errors, max }: { q: QuoteData; t: (k: keyof QuoteData) => object; errors: ReturnType<typeof validate>; max: number }) {
+function DatePax({ q, t, set, errors, max }: { q: QuoteData; t: (k: keyof QuoteData) => object; set: <K extends keyof QuoteData>(k: K, v: QuoteData[K]) => void; errors: ReturnType<typeof validate>; max: number }) {
+  const n = Number(q.passageiros) || 1;
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <Field label="Data" error={errors.data}><input type="date" className={inputCls} {...t("data")} /></Field>
-      <Field label={`Passageiros (até ${max})`} error={errors.passageiros}><input className={inputCls} type="number" min={1} max={max} inputMode="numeric" {...t("passageiros")} /></Field>
+      <div>
+        <span className="text-sm font-semibold" id="pax-label">Passageiros</span>
+        <div className="mt-1.5 flex h-12 items-center justify-between rounded-xl border border-input bg-card px-1.5" role="group" aria-labelledby="pax-label">
+          <button type="button" onClick={() => set("passageiros", nextPax(q.passageiros, -1, max))} disabled={n <= 1} aria-label="Diminuir número de passageiros"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:bg-muted disabled:opacity-40">
+            <Minus className="h-4 w-4" />
+          </button>
+          <span className="min-w-[3rem] text-center text-lg font-bold tabular-nums" aria-live="polite">{n}</span>
+          <button type="button" onClick={() => set("passageiros", nextPax(q.passageiros, 1, max))} disabled={n >= max} aria-label="Aumentar número de passageiros"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:bg-muted disabled:opacity-40">
+            <Plus className="h-4 w-4" />
+          </button>
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">Máximo de {max} {max === 1 ? "lugar" : "lugares"}</p>
+        {errors.passageiros && <span role="alert" className="mt-1 block text-sm text-destructive">{errors.passageiros}</span>}
+      </div>
       {q.servico === "regular" && <p className="text-xs text-muted-foreground sm:col-span-2">Crianças a partir de 1 ano ocupam assento e contam como passageiro.</p>}
     </div>
   );
