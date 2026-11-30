@@ -22,6 +22,8 @@ const REVIEWS = [
   },
 ];
 
+const WRITE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJgfzp_H_18QcR8qKmSglYYAE";
+
 export function GoogleReviews() {
   return (
     <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -37,6 +39,16 @@ export function GoogleReviews() {
           </figcaption>
         </figure>
       ))}
+      <div className="md:col-span-3 flex justify-center">
+        <a
+          href={WRITE_REVIEW_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold hover:bg-muted"
+        >
+          <Star className="h-4 w-4 fill-current text-primary" /> Viajou com a gente? Avalie no Google
+        </a>
+      </div>
     </div>
   );
 }
