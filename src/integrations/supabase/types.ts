@@ -127,6 +127,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      decrement_seats: { Args: { p_passengers: number }; Returns: number }
       get_spots: { Args: never; Returns: number }
       take_spot: { Args: never; Returns: number }
     }

@@ -27,11 +27,7 @@ export async function fetchSeats(): Promise<number> {
 export function decrementSeatsSilently(passengers: number) {
   void (async () => {
     try {
-      const current = await fetchSeats();
-      await supabase
-        .from("site_seats")
-        .update({ seats_remaining: nextSeats(current, passengers), updated_at: new Date().toISOString() })
-        .eq("id", true);
+      await supabase.rpc("decrement_seats", { p_passengers: passengers });
     } catch {
       /* ignore */
     }
