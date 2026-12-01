@@ -13,3 +13,4 @@
 - Contact, institutional data and transfer facts live only in `src/lib/site.ts`; WhatsApp message building lives in `src/lib/whatsapp.ts` (tested) — keeps data editable in one place.
 - Quote form keeps data in React state; on WhatsApp send, a silent insert-only copy goes to the quote_requests table (no public read) so the owner can ask the agent about leads.
 - Real fleet photos (Cristal, Belíssima drone) are Lovable asset pointers in src/assets; never swap them for illustrative images — client requires only real operation photos.
+- Badge decoration is pure CSS (`body:has(> #lovable-badge)::after` in src/styles.css), pointer-events none, below the badge z-index, hidden on `.closing`/display:none — no JS hooks into the platform badge.

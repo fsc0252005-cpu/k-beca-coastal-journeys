@@ -160,3 +160,32 @@
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 }
+
+/* Decoração integrada ao selo flutuante da plataforma (#lovable-badge).
+   Só aparece enquanto o selo existe e está visível; some junto quando o
+   visitante fecha o selo (o script original aplica .closing e display:none). */
+body:has(> #lovable-badge)::after {
+  content: "";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 178px;
+  height: 46px;
+  z-index: 999999;
+  pointer-events: none;
+  border-top-left-radius: 48px 40px;
+  background:
+    radial-gradient(120% 140% at 100% 100%, #0f1b33 0%, #161b24 55%, #1c1c1f 100%);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(250, 190, 40, 0.75),
+    -6px -4px 22px -6px rgba(0, 0, 0, 0.45);
+  mask-image: linear-gradient(to right, transparent 0, #000 26px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+body:has(> #lovable-badge.closing)::after {
+  opacity: 0;
+  transform: translateY(8px);
+}
+body:has(> #lovable-badge[style*="none"])::after {
+  display: none;
+}
