@@ -164,6 +164,10 @@
 /* Decoração integrada ao selo flutuante da plataforma (#lovable-badge).
    Só aparece enquanto o selo existe e está visível; some junto quando o
    visitante fecha o selo (o script original aplica .closing e display:none). */
+body > #lovable-badge {
+  box-shadow: none !important;
+}
+
 body:has(> #lovable-badge)::after {
   content: "Anúncio";
   position: fixed;
