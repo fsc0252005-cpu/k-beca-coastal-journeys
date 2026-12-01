@@ -165,12 +165,19 @@
    Só aparece enquanto o selo existe e está visível; some junto quando o
    visitante fecha o selo (o script original aplica .closing e display:none). */
 body:has(> #lovable-badge)::after {
-  content: "";
+  content: "Anúncio";
   position: fixed;
   right: 0;
   bottom: 0;
   width: 178px;
-  height: 46px;
+  height: 66px;
+  box-sizing: border-box;
+  padding: 8px 18px 0 34px;
+  text-align: right;
+  font: 600 10px/1 var(--font-sans), system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(250, 190, 40, 0.9);
   z-index: 999999;
   pointer-events: none;
   border-top-left-radius: 48px 40px;
