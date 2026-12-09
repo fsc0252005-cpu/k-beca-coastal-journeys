@@ -3,22 +3,22 @@ import { Star } from "lucide-react";
 // Real Google reviews (5 stars) from the K-BEÇA TURISMO public Google profile. Original text kept.
 const REVIEWS = [
   {
-    name: "Anna Edelweiss",
-    lang: "Inglês",
-    text: "Amazing boat ride, super smooth ride and gorgeous landscape all way to Atins. The customer service is super helpful and fast! They pick you up from you hotel too, and the driver was super kind. It's the best way to go to Atins. 🙂",
-    uri: "https://www.google.com/maps/contrib/114700239068950531657/reviews",
-  },
-  {
-    name: "Diana Vetter",
-    lang: "Francês",
-    text: "Nous avons pris le transfert entre Barreirinhas et Atins avec K-Beça Turismo. Le service était absolument parfait ! La communication était rapide et clair, l'organisation facile et ponctuel. Le prix était le moins cher que nous avons pu trouver. Je referai toujours avec eux !",
+    name: "Eduardo Vasconcelos",
+    lang: "Português",
+    text: "Estou muito feliz com o atendimento da agência e toda a equipe. Resultado foi melhor do que eu esperava. Recomendo!!!",
     uri: "https://www.google.com/maps/search/?api=1&query=K-BE%C3%87A%20TURISMO&query_place_id=ChIJgfzp_H_18QcR8qKmSglYYAE",
   },
   {
-    name: "Antonio Bernal",
-    lang: "Espanhol",
-    text: "Fue mi primer viaje a Brasil y la verdad conocer barreirinhas fue algo mágico, principalmente por la recepción de turismo k-beça… quienes me hicieron sentir en casa desde el primer momento y hasta el final de mi estadía en Brasil.",
-    uri: "https://www.google.com/maps/contrib/115124063284342177851/reviews",
+    name: "Daniel Genro",
+    lang: "Português",
+    text: "Pode confiar! Pontualidade e bom atendimento.",
+    uri: "https://www.google.com/maps/search/?api=1&query=K-BE%C3%87A%20TURISMO&query_place_id=ChIJgfzp_H_18QcR8qKmSglYYAE",
+  },
+  {
+    name: "Felipe Vieira Resende",
+    lang: "Português",
+    text: "Muito bom o transfer, barco bem estruturado, com salva vidas, desembarque e embarque no horário correto, contando também com o 4x4 para deixar em atins.",
+    uri: "https://www.google.com/maps/search/?api=1&query=K-BE%C3%87A%20TURISMO&query_place_id=ChIJgfzp_H_18QcR8qKmSglYYAE",
   },
 ];
 
