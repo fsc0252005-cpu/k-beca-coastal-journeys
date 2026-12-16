@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, Play } from "lucide-react";
-import videoAsset from "@/assets/kbeca-video.mp4.asset.json";
-import posterAsset from "@/assets/kbeca-poster.jpg.asset.json";
+import videoAsset from "@/assets/kbeca-video.mp4";
+import posterAsset from "@/assets/kbeca-poster.jpg";
 import hero from "@/assets/hero-lencois.jpg";
 import rio from "@/assets/rio-preguicas.jpg";
 import cabure from "@/assets/cabure.jpg";
-import cristal from "@/assets/cristal-dia.jpg.asset.json";
-import drone from "@/assets/belissima-drone.jpg.asset.json";
+import cristal from "@/assets/cristal-dia.jpg";
+import drone from "@/assets/belissima-drone.jpg";
 import { Section } from "@/components/site/Layout";
 import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { SeatsCounter } from "@/components/site/SeatsCounter";
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 
 const SERVICES = [
   { to: "/transfer-regular", tag: "Compartilhado · diário", title: "Transfer regular de lancha", sub: "Barreirinhas ⇄ Atins", text: `Lancha voadeira compartilhada, todos os dias. ${REGULAR.price} ${REGULAR.priceNote}, com traslado 4x4 incluso em Atins.`, img: rio },
-  { to: "/transfer-privativo", tag: "Exclusivo · 1 a 7 lugares", title: "Transfer privativo", sub: "Para o seu grupo", text: "Transporte só para você e seus acompanhantes, a bordo da Lancha Cristal. A partir de R$ 700 por trecho.", img: cristal.url },
+  { to: "/transfer-privativo", tag: "Exclusivo · 1 a 7 lugares", title: "Transfer privativo", sub: "Para o seu grupo", text: "Transporte só para você e seus acompanhantes, a bordo da Lancha Cristal. A partir de R$ 700 por trecho.", img: cristal },
   { to: "/lanchas", tag: "Grupos · até 40 lugares", title: "Fretamento de lanchas", sub: "Caburé e Atins", text: "Lancha fretada para o seu grupo, com embarcação confirmada pela equipe.", img: cabure },
 ] as const;
 
@@ -83,8 +83,8 @@ function Index() {
           <p className="mt-3 max-w-xl opacity-80">Veja como é a viagem pelo Rio Preguiças, entre Barreirinhas, Caburé e Atins.</p>
           <video
             className="mt-8 aspect-video w-full rounded-2xl bg-background/10 object-cover shadow-2xl"
-            src={videoAsset.url}
-            poster={posterAsset.url}
+            src={videoAsset}
+            poster={posterAsset}
             controls
             playsInline
             preload="none"
@@ -122,8 +122,8 @@ function Index() {
         <h2 className="mt-2 text-3xl font-bold md:text-5xl">Lanchas de verdade, no Rio Preguiças.</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {[
-            { img: cristal.url, name: "Lancha Cristal", tag: "1 a 7 lugares · privativa", text: "Para famílias e pequenos grupos que querem viajar no próprio ritmo.", to: "/transfer-privativo" as const },
-            { img: drone.url, name: "Lancha Belíssima", tag: "Rio Preguiças · Atins", text: "Navegando entre as dunas, pelo caminho até Atins.", to: "/transfers" as const },
+            { img: cristal, name: "Lancha Cristal", tag: "1 a 7 lugares · privativa", text: "Para famílias e pequenos grupos que querem viajar no próprio ritmo.", to: "/transfer-privativo" as const },
+            { img: drone, name: "Lancha Belíssima", tag: "Rio Preguiças · Atins", text: "Navegando entre as dunas, pelo caminho até Atins.", to: "/transfers" as const },
           ].map((b) => (
             <Link key={b.name} to={b.to} className="group overflow-hidden rounded-3xl bg-card shadow-card">
               <div className="aspect-[4/5] overflow-hidden md:aspect-[4/3]">
