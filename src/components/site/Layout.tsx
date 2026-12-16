@@ -1,7 +1,7 @@
+import { logo } from "@/assets/brand-images";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import logo from "@/assets/kbeca-logo.png";
 import { SITE, type ServiceId } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -13,7 +13,7 @@ const NAV = [
 ] as const;
 
 export function Logo({ className = "h-10" }: { className?: string }) {
-  return <img src={logo} alt="K-BEÇA Turismo — Ação, Aventura e Recordação" className={`${className} w-auto`} width={900} height={404} />;
+  return <img src={logo.url} alt="K-BEÇA Turismo — Ação, Aventura e Recordação" className={`${className} w-auto`} width={900} height={404} />;
 }
 
 export function Header() {

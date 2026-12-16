@@ -1,6 +1,6 @@
+import { rio } from "@/assets/brand-images";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Clock, Luggage, MapPin, Info, Ship } from "lucide-react";
-import rio from "@/assets/rio-preguicas.jpg";
 import { PageHero, Section } from "@/components/site/Layout";
 import { REGULAR, RESERVA_TEXT, TRASLADO_4X4 } from "@/lib/site";
 
@@ -29,7 +29,7 @@ function Regular() {
   const d = REGULAR.directions;
   return (
     <>
-      <PageHero eyebrow="Transporte compartilhado · todos os dias" title="Transfer regular de lancha — Barreirinhas ⇄ Atins" text="Lancha tipo voadeira compartilhada, ligando Barreirinhas e Atins pelo Rio Preguiças." image={rio} />
+      <PageHero eyebrow="Transporte compartilhado · todos os dias" title="Transfer regular de lancha — Barreirinhas ⇄ Atins" text="Lancha tipo voadeira compartilhada, ligando Barreirinhas e Atins pelo Rio Preguiças." image={rio.url} />
       <Section className="space-y-5">
         <div className="flex flex-col gap-4 rounded-3xl bg-secondary p-6 text-secondary-foreground md:flex-row md:items-center md:justify-between">
           <div>

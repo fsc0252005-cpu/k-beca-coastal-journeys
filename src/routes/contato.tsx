@@ -1,6 +1,6 @@
+import { estrada } from "@/assets/brand-images";
 import { createFileRoute } from "@tanstack/react-router";
 import { Building2, Mail, MapPin, MessageCircle } from "lucide-react";
-import estrada from "@/assets/estrada-atins.jpg";
 import { PageHero, Section } from "@/components/site/Layout";
 import { SITE } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -25,7 +25,7 @@ function Contato() {
   ];
   return (
     <>
-      <PageHero eyebrow="Contato" title="Fale com a K-BEÇA." text="Atendimento pelo WhatsApp e e-mail, a partir de Barreirinhas–MA." image={estrada} />
+      <PageHero eyebrow="Contato" title="Fale com a K-BEÇA." text="Atendimento pelo WhatsApp e e-mail, a partir de Barreirinhas–MA." image={estrada.url} />
       <Section className="grid gap-4 md:grid-cols-3">
         {items.map((i) => (
           <a key={i.label} href={i.href} {...(i.ext ? { target: "_blank", rel: "noreferrer" } : {})} className="rounded-3xl border border-border bg-card p-6 transition hover:border-primary">

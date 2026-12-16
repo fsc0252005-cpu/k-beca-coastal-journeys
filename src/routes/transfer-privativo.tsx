@@ -1,6 +1,5 @@
+import { cristal, cristalSol } from "@/assets/brand-images";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import cristal from "@/assets/cristal-dia.jpg";
-import cristalSol from "@/assets/cristal-por-do-sol.jpg";
 import { CtaBand, PageHero, Section } from "@/components/site/Layout";
 import { RESERVA_TEXT } from "@/lib/site";
 
@@ -19,11 +18,11 @@ export const Route = createFileRoute("/transfer-privativo")({
 function Privativo() {
   return (
     <>
-      <PageHero eyebrow="Transfer privativo · 1 a 7 lugares" title="Mais exclusividade para o seu trajeto." text="Consulte opções de transporte privativo para você e seu grupo, sem dividir com outros passageiros." image={cristal} />
+      <PageHero eyebrow="Transfer privativo · 1 a 7 lugares" title="Mais exclusividade para o seu trajeto." text="Consulte opções de transporte privativo para você e seu grupo, sem dividir com outros passageiros." image={cristal.url} />
       <Section className="grid gap-8 md:grid-cols-2">
         <div className="space-y-4 text-lg text-muted-foreground">
           <p>A K-BEÇA Turismo oferece opções privativas de <strong className="text-foreground">1 a 7 lugares</strong>, como a <strong className="text-foreground">Lancha Cristal</strong>.</p>
-          <img src={cristalSol} alt="Lancha Cristal ao pôr do sol no Rio Preguiças" loading="lazy" className="aspect-[4/5] w-full rounded-3xl object-cover md:aspect-[4/3]" />
+          <img src={cristalSol.url} alt="Lancha Cristal ao pôr do sol no Rio Preguiças" loading="lazy" className="aspect-[4/5] w-full rounded-3xl object-cover md:aspect-[4/3]" />
           <p>Conte para nós a origem, o destino, a data e quantas pessoas viajam. A equipe verifica qual opção atende ao seu trajeto e envia o orçamento.</p>
           <div className="rounded-3xl bg-secondary p-6 text-secondary-foreground"><p className="text-sm opacity-70">Lancha Cristal · 1 a 7 passageiros</p><p className="font-display text-4xl font-extrabold text-sun">A partir de R$ 700</p><p className="opacity-80">por trecho · privativo, com flexibilidade de horário</p></div>
           <p className="rounded-2xl border border-primary/30 bg-primary/5 p-4 text-sm font-medium text-foreground">💳 {RESERVA_TEXT}</p>

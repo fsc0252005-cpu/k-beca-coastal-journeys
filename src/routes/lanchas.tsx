@@ -1,7 +1,5 @@
+import { cabure, cristalSol, hero } from "@/assets/brand-images";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import cabure from "@/assets/cabure.jpg";
-import cristalSol from "@/assets/cristal-por-do-sol.jpg";
-import hero from "@/assets/hero-lencois.jpg";
 import { PageHero, PendingNote, Section } from "@/components/site/Layout";
 import { RESERVA_TEXT } from "@/lib/site";
 
@@ -18,15 +16,15 @@ export const Route = createFileRoute("/lanchas")({
 });
 
 const OPTIONS = [
-  { title: "Passeio privativo Rio Preguiças / Caburé", price: "R$ 600 a R$ 750", img: cabure, text: "Lancha exclusiva com paradas em Vassouras, Mandacaru e Caburé." },
-  { title: "Fretamento Barreirinhas ⇄ Atins", price: "A partir de R$ 700 por trecho", img: cristalSol, text: "Lancha privativa só para o seu grupo no trecho — diferente do transfer regular, que é compartilhado e tem horários fixos." },
-  { title: "Fretamento para grandes grupos", price: "Sob consulta", img: hero, text: "Lanchas de maior capacidade, de até 40 lugares, conforme o tamanho do grupo." },
+  { title: "Passeio privativo Rio Preguiças / Caburé", price: "R$ 600 a R$ 750", img: cabure.url, text: "Lancha exclusiva com paradas em Vassouras, Mandacaru e Caburé." },
+  { title: "Fretamento Barreirinhas ⇄ Atins", price: "A partir de R$ 700 por trecho", img: cristalSol.url, text: "Lancha privativa só para o seu grupo no trecho — diferente do transfer regular, que é compartilhado e tem horários fixos." },
+  { title: "Fretamento para grandes grupos", price: "Sob consulta", img: hero.url, text: "Lanchas de maior capacidade, de até 40 lugares, conforme o tamanho do grupo." },
 ];
 
 function Lanchas() {
   return (
     <>
-      <PageHero eyebrow="Fretamento náutico" title="Uma lancha só para o seu grupo." text="Fretamentos para grupos, famílias e eventos pelos rios da região." image={cabure} />
+      <PageHero eyebrow="Fretamento náutico" title="Uma lancha só para o seu grupo." text="Fretamentos para grupos, famílias e eventos pelos rios da região." image={cabure.url} />
       <Section>
         <div className="grid gap-5 md:grid-cols-3">
           {OPTIONS.map((o) => (

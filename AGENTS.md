@@ -12,5 +12,5 @@
 ## Project rules
 - Contact, institutional data and transfer facts live only in `src/lib/site.ts`; WhatsApp message building lives in `src/lib/whatsapp.ts` (tested) — keeps data editable in one place.
 - Quote form keeps data in React state; on WhatsApp send, a silent insert-only copy goes to the quote_requests table (no public read) so the owner can ask the agent about leads.
-- Real fleet photos, logo and video are bundled originals in src/assets for portable hosting; keep the existing CDN pointers as provenance and never replace real operation photos with illustrations.
+- Real photos, logo and video live in public/assets and are referenced through src/assets/brand-images.ts (.url) for portable hosting; retain CDN pointers only as provenance and never replace real operation photos with illustrations.
 - Badge decoration is pure CSS (`body:has(> #lovable-badge)::after` in src/styles.css), pointer-events none, below the badge z-index, hidden on `.closing`/display:none — no JS hooks into the platform badge.
