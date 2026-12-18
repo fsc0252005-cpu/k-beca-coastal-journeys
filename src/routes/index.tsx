@@ -41,7 +41,7 @@ function Index() {
           <h1 className="mt-3 max-w-3xl text-[2.2rem] font-extrabold leading-[1.02] md:mt-4 md:text-7xl">
             Sua aventura pelos Lençóis <span className="text-sun">começa aqui.</span>
           </h1>
-          <p className="mt-3 max-w-xl text-base opacity-90 md:mt-4 md:text-lg">
+          <p className="mt-3 hidden max-w-xl text-base opacity-90 md:mt-4 md:block md:text-lg">
             Conheça as opções de transporte e fretamento da K-BEÇA Turismo entre Barreirinhas, Atins e a região.
           </p>
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row md:mt-7 md:gap-3">
